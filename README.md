@@ -1,33 +1,48 @@
-# Linux-Shell
+# Linux Shell (Mini Bash)
 
-A simple linux shell.
+A Unix-like command-line shell implemented in C++.\
+This project demonstrates how user commands are interpreted and executed
+by interacting directly with the Linux operating system through POSIX
+system calls.
 
-# Features
+## Overview
 
-* You can execute every command you have on your system since everything is executed via ``execvp``  
-* Input/Output Redirection
-* Signal handling. If a child proccess is running it will receive the signal, othewise the terminal receives the signal.
-* Multiple commands supported via ; (For example ls;ls)
-* Supports history (type 'history' on the shell to view history)
-* Support custom allias (in the shell session)  
-```bash
-createalias lll "ls -las"
-lll
-```
-* Enviromental variables support
-```bash
-cd ${HOME}
-```
-  
-* Auto completion using tab is not supported.
-* Arrow keys not supported.
+The shell reads user input, parses commands, creates child processes,
+and executes programs using OS-level process control.\
+The objective of this project is to understand process creation, signal
+handling, and file descriptor management at a low level.
 
-# Build
+## Features
 
-Only linux is supported   
-CMake is as the build system  
+-   Execute system programs using `fork()` and `execvp()`
+-   Input and output redirection (`<`, `>`)
+-   Sequential command execution using `;`
+-   Environment variable support (e.g., `cd ${HOME}`)
+-   Command history
+-   Session aliases
+-   Signal handling (Ctrl+C interrupts running child processes)
 
-```bash
+## Operating System Concepts Demonstrated
+
+-   Process creation and termination
+-   Parent and child process relationships
+-   Foreground process behavior
+-   Signal handling (SIGINT)
+-   File descriptor manipulation and redirection
+-   Preventing zombie processes using `wait()` / `waitpid()`
+
+## Technologies Used
+
+-   C++
+-   POSIX / Unix System Calls
+-   Linux
+-   CMake
+
+## Build Instructions
+
+Linux environment required.
+
+``` bash
 mkdir build
 cd build
 cmake ..
@@ -35,7 +50,18 @@ make
 ./shell
 ```
 
+## Example Commands
+
+    ls
+    pwd
+    ls > files.txt
+    cat files.txt
+    ls; pwd
+    cd ${HOME}
+    history
+
 ## Author
 
-- GitHub: https://github.com/anshs-dev
-- LinkedIn: https://www.linkedin.com/in/anshs-dev/
+Ansh Soni\
+GitHub: https://github.com/anshs-dev\
+LinkedIn: https://www.linkedin.com/in/anshs-dev/
